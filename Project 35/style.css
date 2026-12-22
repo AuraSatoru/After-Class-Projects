@@ -1,0 +1,141 @@
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #14191f;
+    --muted: #5c6672;
+    --border: #d9e0e8;
+    --credit: #157347;
+    --credit-hover: #115c39;
+    --debit: #b42318;
+    --debit-hover: #8f1b12;
+    --focus: #0b57d0;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+#app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(20, 25, 31, 0.06);
+}
+
+#app-title {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+#balance-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+#balance-label {
+    margin: 0 0 0.25rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+#balance {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#entry-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#amount-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#amount {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+}
+
+#amount:focus-visible,
+.action:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--focus) 35%, transparent);
+    outline-offset: 2px;
+}
+
+#button-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.action {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.action:active {
+    transform: translateY(1px);
+}
+
+.action.credit {
+    background: var(--credit);
+}
+
+.action.credit:hover {
+    background: var(--credit-hover);
+}
+
+.action.debit {
+    background: var(--debit);
+}
+
+.action.debit:hover {
+    background: var(--debit-hover);
+}
+
+#note {
+    margin: 1.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+#note.error {
+    color: var(--debit);
+    font-weight: 500;
+}
